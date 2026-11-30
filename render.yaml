@@ -1,0 +1,41 @@
+services:
+  # Private data + research API. /api/health is the only public data-independent route.
+  - type: web
+    name: fx-fundamentals-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: ALLOWED_ORIGINS
+        value: https://fx-fundamentals-web.onrender.com
+      - key: APP_PASSWORDS
+        sync: false
+      - key: DESK_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+
+  # Expo web export served as a static site. The API host is injected at build time.
+  - type: web
+    name: fx-fundamentals-web
+    runtime: static
+    rootDir: .
+    buildCommand: npm install && npm run export-web
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: EXPO_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: fx-fundamentals-api
+          property: host
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
