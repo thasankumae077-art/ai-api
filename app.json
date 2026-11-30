@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "FX Fundamentals Pro",
-    "slug": "fx-fundamentals-pro",
+    "name": "FX Test App",
+    "slug": "fx-test-app",
     "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,7 +13,7 @@
       "backgroundColor": "#000000"
     },
     "android": {
-      "package": "com.fxfundamentals.pro",
+      "package": "com.fxfundamentals.test",
       "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
@@ -29,8 +29,8 @@
       "bundler": "metro",
       "output": "single",
       "favicon": "./public/icon-192.png",
-      "name": "FX Fundamentals Pro",
-      "shortName": "FXFundamentals",
+      "name": "FX Test App",
+      "shortName": "FXTest",
       "display": "standalone",
       "backgroundColor": "#000000",
       "themeColor": "#000000"
@@ -46,10 +46,16 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Allow FX Fundamentals Pro to use biometric authentication to unlock your private research desk."
+          "faceIDPermission": "Allow FX Test App to use biometric authentication to unlock your private research desk."
         }
       ],
       "expo-secure-store"
-    ]
+    ],
+    "owner": "mikey700s-team",
+    "extra": {
+      "eas": {
+        "projectId": "92c6bd9e-96f0-4563-808e-77280323c4ee"
+      }
+    }
   }
 }
