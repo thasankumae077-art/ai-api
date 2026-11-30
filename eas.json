@@ -8,14 +8,13 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://ai-api-1jeu.onrender.com"
       }
     },
     "production": {
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://onrender.com"
+       "EXPO_PUBLIC_API_URL": "https://ai-api-1jeu.onrender.com"
       }
     }
   }
 }
-
